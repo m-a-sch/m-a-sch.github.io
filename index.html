@@ -38,8 +38,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 340px;
-    height: 340px;
+    width: 240px;
+    height: 240px;
     transform: translate(-50%, -50%);
     transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
     z-index: 10;
@@ -160,7 +160,7 @@
   <div id="topLine"></div>
   <div id="bottomLine"></div>
 
-  <div id="being">
+  <div class="node neutral" style="top:%; left:%;" data-type="neutral" id="being">
     <svg viewBox="0 0 260 260">
       <defs>
         <radialGradient id="bodyG" cx="42%" cy="38%" r="62%">
@@ -203,15 +203,17 @@
     <svg viewBox="0 0 110 110">
       <defs>
         <radialGradient id="h1" cx="40%" cy="35%">
-          <stop offset="0%" stop-color="#ffe8c8"/><stop offset="45%" stop-color="#ffb8a0"/><stop offset="100%" stop-color="#e890b0"/>
+          <stop offset="0%" stop-color="#ffe8c8"/>
+          <stop offset="45%" stop-color="#ffb8a0"/>
+          <stop offset="100%" stop-color="#e890b0"/>
         </radialGradient>
       </defs>
-      <path d="M55 15 C75 20 95 40 90 65 C95 85 75 100 55 95 C35 100 15 85 20 65 C15 40 35 20 55 15Z" fill="url(#h1)"/>
-      <path d="M40 45 C45 30 65 30 70 45 C75 55 65 70 55 68 C45 70 35 55 40 45Z" fill="#fff0d8" opacity="0.75"/>
+      <path d="M55 15 C75 20 80 40 95 45 C90 85 75 100 55 95 C35 100 15 85 20 65 C0 90 35 20 55 15Z" fill="url(#h1)"/>
+      <path d="M40 45 C45 20 65 30 70 45 C75 55 65 70 55 68 C45 70 35 55 40 45Z" fill="#fff0d8" opacity="0.75"/>
       <circle cx="55" cy="52" r="8" fill="#ff90a8"/>
     </svg>
   </div>
-  <div class="node happy" style="top:20%; right:12%;" data-type="happy">
+  <div class="node happy" style="top:50%; right:12%;" data-type="happy">
     <svg viewBox="0 0 110 110">
       <defs>
         <radialGradient id="h2" cx="35%" cy="30%">
@@ -229,12 +231,12 @@
           <stop offset="0%" stop-color="#fff0c0"/><stop offset="55%" stop-color="#f0b890"/><stop offset="100%" stop-color="#d890b0"/>
         </radialGradient>
       </defs>
-      <path d="M55 12 C80 18 100 45 92 70 C100 90 75 105 55 98 C35 105 10 90 18 70 C10 45 30 18 55 12Z" fill="url(#h3)"/>
-      <ellipse cx="55" cy="55" rx="18" ry="16" fill="#ffe8d0" opacity="0.65"/>
+      <path d="M55 12 C89 18 100 45 92 70 C100 90 75 105 55 98 C35 105 100 99 18 70 C10 45 30 18 55 12Z" fill="url(#h3)"/>
+      <ellipse cx="55" cy="55" rx="18" ry="16" fill="#ffe800" opacity="0.65"/>
       <circle cx="55" cy="55" r="7" fill="#ff9a90"/>
     </svg>
   </div>
-
+  
   <!-- Nœuds inquiétants -->
   <div class="node fear" style="top:11%; right:18%;" data-type="fear">
     <svg viewBox="0 0 110 110">
@@ -316,7 +318,14 @@
                             {"text": "La vie est un festin, et quiconque sait rire en est le convive le plus riche.", "url": ""}
 
   ];
+  const neutralAphorisms = [
+                            {"text": "Retrouve-moi sur X", "url": "https://x.com/IWoMainYo"},
+                            {"text": "Retrouve-moi sur GitHub", "url": "https://github.com/m-a-sch"},
+                            {"text": "Relax", "url": "m1.jpg"}
+                            
+                              
 
+                            ]
   const fearAphorisms = [
                          { "text": "Le temps ne guérit rien, il apprend seulement à porter le poids du silence.", "url": "" },
                          { "text": "On passe la moitié de sa vie à attendre ceux qui vont partir, et l'autre moitié à regretter ceux qui sont déjà loin.", "url": "" },
@@ -434,7 +443,11 @@
 
   // Sélection purement aléatoire + support des liens
   function releaseAphorism(x, y, type) {
-    const list = type === 'happy' ? happyAphorisms : fearAphorisms;
+      const list = type === 'happy'
+        ? happyAphorisms
+        : type === 'fear'
+          ? fearAphorisms
+          : neutralAphorisms;
     const chosen = list[Math.floor(Math.random() * list.length)];
     const text = chosen.text;
     const url  = chosen.url || null;
@@ -539,13 +552,19 @@
           releaseAphorism(x, y, 'happy');
           being.style.transform = 'translate(-50%, -50%) scale(1.09)';
           setTimeout(() => being.style.transform = 'translate(-50%, -50%) scale(1)', 480);
-        } else {
+        } else if (type === 'fear'){
           mood -= strength;
           releaseAphorism(x, y, 'fear');
           being.style.transform = 'translate(-50%, -50%) rotate(-4deg)';
           setTimeout(() => being.style.transform = 'translate(-50%, -50%) rotate(4deg)', 100);
           setTimeout(() => being.style.transform = 'translate(-50%, -50%) rotate(0)', 200);
-        }
+        } else if (type === 'neutral'){
+            
+            releaseAphorism(x, y, 'neutral');
+            being.style.transform = 'translate(-50%, -50%) rotate(-4deg)';
+            setTimeout(() => being.style.transform = 'translate(-50%, -50%) rotate(4deg)', 100);
+            setTimeout(() => being.style.transform = 'translate(-50%, -50%) rotate(0)', 200);
+          }
         update();
         dragTarget = null;
       }
